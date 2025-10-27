@@ -4,27 +4,36 @@
 
 using namespace std;
 
-const string readConfigFile(const string& filename) 
+const string readConfigFile(const string &filename)
 {
-    ifstream file(filename);
+    try {
+        ifstream file(filename);
+        string line;
+        string text;
+        while (getline(file, line))
+        {
+            text += line;
+            text += '\n';
+        }
+        return text;
+    } catch (const std::exception &e) {
+        std::cout << "Exception occurred " << e.what() << std::endl;
+    }
+   return "";
+}
 
-    string line;
-    string text;
-    while (getline(file, line)) 
+int main()
+{
+    cout << "Reading configuration:" << endl;
+    try
     {
-        text += line;
-        text += '\n';
+        string text = readConfigFile("configuration.txt");
+        cout << text;
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << "Exception occurred " << e.what() << std::endl;
     }
 
-    return text;
-}
-
-int main() 
-{    
-    cout << "Reading configuration:" << endl;
-    string text = readConfigFile("configuration.txt");
-    cout << text;
-    
     return 0;
 }
-
